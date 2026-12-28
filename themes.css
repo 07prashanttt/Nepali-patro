@@ -1,0 +1,29 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --border: #e4e4e7;
+  --primary: #dc143c;
+  --primary-soft: rgba(220, 20, 60, 0.1);
+  --secondary: #003893;
+  --holiday: #dc2626;
+  --regional: #d97706;
+  --today-bg: #2563eb;
+  --today-text: #ffffff;
+  --header-bg: linear-gradient(135deg, #dc143c 0%, #991b1b 100%);
+  --header-text: #ffffff;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+body.dark-mode {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
