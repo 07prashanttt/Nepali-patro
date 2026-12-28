@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ne" data-theme="minimal-crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#dc143c" />
+  <title>🇳🇵 Nepali Patro – Digital Calendar</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="flag">🇳🇵</span>
+        <div>
+          <h1 id="headerTitle">नेपाली पात्रो</h1>
+          <p class="subtitle" id="headerSubtitle">NEPALI PATRO – DIGITAL CALENDAR</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="quickSearchBtn" title="Search">🔍</button>
+        <button class="icon-btn" id="toggleDarkBtn" title="Toggle Light/Dark">🌙</button>
+        <button class="icon-btn" id="openAdminBtn" title="Admin Dashboard">🛡️</button>
+      </div>
+    </header>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" id="desktopNav">
+      <button data-tab="home" class="nav-btn active">🏠 Home</button>
+      <button data-tab="calendar" class="nav-btn">📅 Calendar</button>
+      <button data-tab="festivals" class="nav-btn">🎉 Festivals</button>
+      <button data-tab="rashifal" class="nav-btn">♈ Rashifal</button>
+      <button data-tab="panchang" class="nav-btn">🪔 Panchang</button>
+      <button data-tab="converter" class="nav-btn">🔄 Converter</button>
+      <button data-tab="notes" class="nav-btn">📝 Notes</button>
+      <button data-tab="themes" class="nav-btn">🎨 Themes (50)</button>
+      <button data-tab="settings" class="nav-btn">⚙️ Settings</button>
+    </nav>
+
+    <!-- Announcement Banner -->
+    <div id="announcementBar" class="announcement-bar hidden"></div>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- HOME -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="badge">आजको मिति (Today)</span>
+            <button class="btn-sm" id="shareTodayBtn">Share ↗</button>
+          </div>
+          <h2 id="todayBSDisplay" class="hero-date">--</h2>
+          <p id="todayADDisplay" class="hero-sub">--</p>
+          <p id="todayWeekdayDisplay" class="hero-weekday">--</p>
+          <div class="hero-meta">
+            <span id="todayTithiBadge" class="meta-pill">तिथि: उपलब्ध हुँदा देखिनेछ</span>
+            <span id="todayHolidayBadge" class="meta-pill hidden"></span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>⏳ Upcoming Festival</h3>
+              <button class="link-btn" data-jump="festivals">All</button>
+            </div>
+            <div id="upcomingFestivalCard"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>🪔 Today's Panchang</h3>
+              <button class="link-btn" data-jump="panchang">Details</button>
+            </div>
+            <div id="homePanchangSummary"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>📝 My Notes & Reminders</h3>
+              <button class="link-btn" data-jump="notes">Manage</button>
+            </div>
+            <div id="homeNotesSummary"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>♈ Quick Rashifal</h3>
+              <button class="link-btn" data-jump="rashifal">View All</button>
+            </div>
+            <div id="homeRashifalSummary"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section id="view-calendar" class="view">
+        <div class="card calendar-controls">
+          <div class="cal-nav-row">
+            <button class="btn-icon" id="prevMonthBtn">◀</button>
+            <div class="cal-selectors">
+              <select id="bsYearSelect" aria-label="BS Year"></select>
+              <select id="bsMonthSelect" aria-label="BS Month"></select>
+            </div>
+            <button class="btn-icon" id="nextMonthBtn">▶</button>
+          </div>
+          <div class="cal-action-row">
+            <button class="btn-outline" id="goTodayBtn">आज (Today)</button>
+            <button class="btn-outline" id="printCalBtn">🖨️ Print / PDF</button>
+          </div>
+        </div>
+
+        <div class="card calendar-wrapper" id="printableCalendar">
+          <div class="cal-print-header">
+            <h2 id="calHeaderBS"></h2>
+            <p id="calHeaderAD"></p>
+          </div>
+          <div class="weekdays-row">
+            <div>आइत<span>Sun</span></div>
+            <div>सोम<span>Mon</span></div>
+            <div>मंगल<span>Tue</span></div>
+            <div>बुध<span>Wed</span></div>
+            <div>बिहि<span>Thu</span></div>
+            <div>शुक्र<span>Fri</span></div>
+            <div class="sat">शनि<span>Sat</span></div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+
+        <div class="card legend-card">
+          <div class="legend-item"><span class="dot red"></span> शनिबार / सार्वजनिक बिदा (Public Holiday)</div>
+          <div class="legend-item"><span class="dot orange"></span> क्षेत्रीय / सांस्कृतिक (Regional / Cultural)</div>
+          <div class="legend-item"><span class="dot blue"></span> आज (Today)</div>
+          <div class="legend-item"><span class="dot green"></span> नोट / रिमाइन्डर (Personal Note)</div>
+        </div>
+      </section>
+
+      <!-- FESTIVALS -->
+      <section id="view-festivals" class="view">
+        <div class="card">
+          <h2>🎉 प्रमुख चाडपर्व तथा बिदाहरू (Festivals & Holidays)</h2>
+          <div class="filter-bar">
+            <input type="text" id="festivalSearchInput" placeholder="चाडपर्व खोज्नुहोस् (Search Dashain, Tihar, Holi...)" />
+            <select id="festivalCategoryFilter">
+              <option value="all">सबै (All)</option>
+              <option value="public">सार्वजनिक बिदा (Public Holiday)</option>
+              <option value="national">राष्ट्रिय पर्व (National Festival)</option>
+              <option value="regional">क्षेत्रीय बिदा (Regional Holiday)</option>
+              <option value="observance">अवलोकन (Observance)</option>
+            </select>
+          </div>
+          <div id="festivalList" class="list-grid"></div>
+        </div>
+      </section>
+
+      <!-- RASHIFAL -->
+      <section id="view-rashifal" class="view">
+        <div class="card">
+          <div class="disclaimer-box">
+            ⚠️ <strong>नोट:</strong> राशिफल मनोरञ्जन तथा परम्परागत ज्योतिषीय मान्यतामा आधारित सामान्य मार्गदर्शन मात्र हो; यसलाई निश्चित तथ्य वा ग्यारेन्टीको रूपमा नलिनुहोला।
+          </div>
+          <div class="rashifal-tabs">
+            <button class="pill-btn active" data-period="daily">दैनिक (Daily)</button>
+            <button class="pill-btn" data-period="weekly">साप्ताहिक (Weekly)</button>
+            <button class="pill-btn" data-period="monthly">मासिक (Monthly)</button>
+            <button class="pill-btn" data-period="yearly">वार्षिक (Yearly)</button>
+          </div>
+          <div id="rashifalGrid" class="rashi-grid"></div>
+        </div>
+      </section>
+
+      <!-- PANCHANG -->
+      <section id="view-panchang" class="view">
+        <div class="card">
+          <h2>🪔 पञ्चाङ्ग (Panchang)</h2>
+          <div class="filter-bar">
+            <input type="date" id="panchangDateInput" />
+            <button class="btn-primary" id="loadPanchangBtn">हेर्नुहोस्</button>
+          </div>
+          <div id="panchangDetails" class="panchang-grid"></div>
+        </div>
+      </section>
+
+      <!-- DATE CONVERTER -->
+      <section id="view-converter" class="view">
+        <div class="card">
+          <h2>🔄 मिति परिवर्तन (Date Converter: BS ⇄ AD)</h2>
+          <div class="converter-grid">
+            <div class="converter-box">
+              <h3>BS → AD (विक्रम संवत् बाट ईस्वी संवत्)</h3>
+              <div class="form-row">
+                <select id="convBsYear"></select>
+                <select id="convBsMonth"></select>
+                <select id="convBsDay"></select>
+              </div>
+              <button class="btn-primary" id="convertBsToAdBtn">Convert to AD</button>
+              <div id="bsToAdResult" class="result-box"></div>
+            </div>
+            <div class="converter-box">
+              <h3>AD → BS (ईस्वी संवत् बाट विक्रम संवत्)</h3>
+              <div class="form-row">
+                <input type="date" id="convAdInput" />
+              </div>
+              <button class="btn-primary" id="convertAdToBsBtn">Convert to BS</button>
+              <div id="adToBsResult" class="result-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES & REMINDERS -->
+      <section id="view-notes" class="view">
+        <div class="card">
+          <h2>📝 व्यक्तिगत नोट तथा रिमाइन्डर (Notes & Events)</h2>
+          <form id="noteForm" class="note-form">
+            <input type="text" id="noteTitle" placeholder="शीर्षक (Title)" required />
+            <select id="noteType">
+              <option value="event">📅 कार्यक्रम (Event)</option>
+              <option value="birthday">🎂 जन्मदिन (Birthday)</option>
+              <option value="reminder">⏰ रिमाइन्डर (Reminder)</option>
+              <option value="note">📝 नोट (Personal Note)</option>
+            </select>
+            <input type="date" id="noteDate" required />
+            <textarea id="noteBody" rows="2" placeholder="विवरण (Optional details)..."></textarea>
+            <button type="submit" class="btn-primary">सेभ गर्नुहोस् (Save)</button>
+          </form>
+          <div id="notesList" class="notes-list"></div>
+        </div>
+      </section>
+
+      <!-- THEMES (50 THEMES) -->
+      <section id="view-themes" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2>🎨 ५० प्रिमियम थिमहरू (50 Premium Themes)</h2>
+            <button class="btn-outline" id="resetThemeBtn">Reset Theme</button>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="themeSearchInput" placeholder="थिम खोज्नुहोस् (Search themes...)" />
+            <select id="themeCategoryFilter">
+              <option value="all">All Categories (50)</option>
+              <option value="Minimal Light">Minimal Light (10)</option>
+              <option value="Dark">Dark Themes (10)</option>
+              <option value="Nature">Nature Themes (10)</option>
+              <option value="Festival">Festival Themes (10)</option>
+              <option value="Premium Gradient">Premium Gradient (10)</option>
+              <option value="favorites">⭐ Favorites</option>
+            </select>
+          </div>
+          <div id="themesGrid" class="themes-grid"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h2>⚙️ सेटिङ्स (Settings)</h2>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span>Devanagari Numerals (१, २, ३)</span>
+              <input type="checkbox" id="settingDevanagari" checked />
+            </label>
+            <label class="setting-row">
+              <span>Show English (AD) Dates in Calendar</span>
+              <input type="checkbox" id="settingShowAD" checked />
+            </label>
+            <label class="setting-row">
+              <span>Sunday as Official Holiday (Default: Off)</span>
+              <input type="checkbox" id="settingSundayHoliday" />
+            </label>
+            <div class="setting-row">
+              <span>Export Personal Data (Backup JSON)</span>
+              <button class="btn-outline" id="exportDataBtn">Export</button>
+            </div>
+            <div class="setting-row">
+              <span>Clear All Local Notes & Preferences</span>
+              <button class="btn-danger" id="clearLocalDataBtn">Clear Data</button>
+            </div>
+          </div>
+          <p class="muted-note">
+            Data Accuracy Notice: Only verified dates stored in <code>data/calendar-data.js</code> and <code>data/festivals.js</code> are marked as official. Unverified Panchang or live Rashifal fields are honestly marked unavailable rather than fabricated.
+          </p>
+        </div>
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="view-admin" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2>🛡️ Admin Dashboard</h2>
+            <button class="btn-outline hidden" id="adminLogoutBtn">Logout</button>
+          </div>
+          <div id="adminLoginBox">
+            <p class="muted-note">Authorized administrators only. Default local demo PIN: <code>2083</code> (Configure Supabase Auth in production for cloud security).</p>
+            <div class="filter-bar">
+              <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" />
+              <button class="btn-primary" id="adminLoginBtn">Login</button>
+            </div>
+          </div>
+          <div id="adminPanel" class="hidden">
+            <div class="admin-grid">
+              <div class="admin-box">
+                <h3>Add Official Holiday / Festival</h3>
+                <input type="text" id="adminFestName" placeholder="Festival Name (NE/EN)" />
+                <input type="text" id="adminFestBS" placeholder="BS Date (e.g., 2083-01-01)" />
+                <select id="adminFestCat">
+                  <option value="public">Public Holiday</option>
+                  <option value="national">National Festival</option>
+                  <option value="regional">Regional Holiday</option>
+                  <option value="observance">Observance</option>
+                </select>
+                <button class="btn-primary" id="adminAddFestBtn">Add Holiday</button>
+              </div>
+              <div class="admin-box">
+                <h3>Publish Announcement</h3>
+                <input type="text" id="adminAnnouncementInput" placeholder="Notice text..." />
+                <button class="btn-primary" id="adminSaveAnnouncementBtn">Publish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Nav (Mobile) -->
+    <nav class="bottom-nav">
+      <button data-tab="home" class="bnav-btn active">🏠<span>Home</span></button>
+      <button data-tab="calendar" class="bnav-btn">📅<span>Calendar</span></button>
+      <button data-tab="festivals" class="bnav-btn">🎉<span>Festivals</span></button>
+      <button data-tab="rashifal" class="bnav-btn">♈<span>Rashifal</span></button>
+      <button data-tab="themes" class="bnav-btn">🎨<span>Themes</span></button>
+    </nav>
+  </div>
+
+  <!-- Date Detail Modal -->
+  <div id="dateModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Date Details</h3>
+        <button class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="modalFavBtn">⭐ Save Favorite</button>
+        <button class="btn-outline" id="modalShareBtn">↗ Share</button>
+        <button class="btn-primary" id="modalAddNoteBtn">+ Add Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Data & App Scripts -->
+  <script src="data/calendar-data.js"></script>
+  <script src="data/festivals.js"></script>
+  <script src="data/rashifal.js"></script>
+  <script src="data/themes.js"></script>
+  <script src="js/bs-converter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
